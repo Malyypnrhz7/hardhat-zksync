@@ -9,11 +9,10 @@ import {
 } from '@nomiclabs/hardhat-docker';
 import Docker, { ContainerCreateOptions } from 'dockerode';
 import { CompilerInput } from 'hardhat/types';
-import { ZkSolcConfig } from '../types';
 import { pluginError } from '../utils';
 import { Writable } from 'stream';
 
-async function runZksolcContainer(docker: Docker, image: Image, command: string[], input: string) {
+async function runZksolcContainer(docker: Docker, image: Image, input: string) {
     const createOptions: ContainerCreateOptions = {
         Tty: false,
         AttachStdin: true,
@@ -22,7 +21,7 @@ async function runZksolcContainer(docker: Docker, image: Image, command: string[
         HostConfig: {
             AutoRemove: true,
         },
-        Cmd: command,
+        Cmd: ['zksolc', '--standard-json'],
         Image: HardhatDocker.imageToRepoTag(image),
     };
 
@@ -68,9 +67,6 @@ async function runZksolcContainer(docker: Docker, image: Image, command: string[
         throw pluginError(compilerOutput);
     }
 }
-
-// Notice: contents of this file were mostly copy-pasted from the official Hardhat Vyper plugin
-// https://github.com/nomiclabs/hardhat/tree/master/packages/hardhat-vyper
 
 export function dockerImage(imageName?: string, imageTag?: string): Image {
     if (!imageName) {
@@ -127,11 +123,9 @@ export async function compileWithDocker(
     docker: HardhatDocker,
     image: Image,
 ) {
-    const command = ['zksolc', '--standard-json'];
-
     // @ts-ignore
     const dockerInstance: Docker = docker._docker;
-    return await handleCommonErrors(runZksolcContainer(dockerInstance, image, command, JSON.stringify(input)));
+    return await handleCommonErrors(runZksolcContainer(dockerInstance, image, JSON.stringify(input)));
 }
 
 async function handleCommonErrors<T>(promise: Promise<T>): Promise<T> {
