@@ -9,7 +9,7 @@ const config: HardhatUserConfig = {
     settings: {
       experimental: {
         dockerImage: "matterlabs/zksolc",
-        tag: "v1.1.0"
+        tag: "v1.1.2"
       }
     },
   },
@@ -22,6 +22,8 @@ const config: HardhatUserConfig = {
       zksync: true,
     },
   },
+  // Docker image only works for solidity ^0.8.0.
+  // For earlier versions you need to use binary releases of zksolc.
   solidity: {
     version: "0.8.12"
   }
