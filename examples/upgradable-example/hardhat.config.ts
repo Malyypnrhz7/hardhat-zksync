@@ -16,6 +16,9 @@ const config: HardhatUserConfig = {
     },
     defaultNetwork: 'zkSyncNetwork',
     networks: {
+        hardhat: {
+            zksync: false,
+        },
         goerli: {
             zksync: false,
             url: 'http://localhost:8545',
