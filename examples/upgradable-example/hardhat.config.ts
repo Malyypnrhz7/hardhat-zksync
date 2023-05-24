@@ -6,7 +6,7 @@ import { HardhatUserConfig } from 'hardhat/config';
 
 const config: HardhatUserConfig = {
     zksolc: {
-        version: '1.3.7',
+        version: '1.3.10',
         compilerSource: 'binary',
         settings: {
             optimizer: {
@@ -16,6 +16,9 @@ const config: HardhatUserConfig = {
     },
     defaultNetwork: 'zkSyncNetwork',
     networks: {
+        hardhat: {
+            zksync: false,
+        },
         goerli: {
             zksync: false,
             url: 'http://localhost:8545',
