@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.16;
+
 import "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol";
 
-
-contract Box is Initializable{
+contract Box is Initializable {
     uint256 private value;
     uint256 private secondValue;
     uint256 private thirdValue;
