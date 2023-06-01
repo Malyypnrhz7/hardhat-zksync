@@ -1,6 +1,5 @@
 import '@matterlabs/hardhat-zksync-solc';
 import '@matterlabs/hardhat-zksync-deploy';
-import '@matterlabs/hardhat-zksync-chai-matchers';
 import '../../../src/index';
 import { HardhatUserConfig } from 'hardhat/config';
 
@@ -25,6 +24,13 @@ const config: HardhatUserConfig = {
     },
     solidity: {
         version: '0.8.19',
+        settings: {
+            outputSelection: {
+                '*': {
+                    '*': ['storageLayout'],
+                },
+            },
+        },
     },
 };
 

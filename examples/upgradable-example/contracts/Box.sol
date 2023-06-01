@@ -24,5 +24,4 @@ contract Box is Initializable {
     }
     // Emitted when the stored value changes
     event ValueChanged(uint256 newValue);
-
 }
