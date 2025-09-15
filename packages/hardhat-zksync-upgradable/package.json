@@ -44,7 +44,7 @@
     "@openzeppelin/defender-sdk-deploy-client": "^1.10.0",
     "@openzeppelin/defender-sdk-network-client": "^1.10.0",
     "chalk": "^4.1.2",
-    "compare-versions": "^6.1.0",
+    "compare-versions": "^6.1.1",
     "ethereumjs-util": "^7.1.5",
     "ethers": "^6.12.2",
     "fs-extra": "^11.2.0",
